@@ -147,6 +147,32 @@ export interface Project {
   } | null;
 }
 
+export type RfpProposalStatus = "준비중" | "제출완료" | "수주" | "실주" | "보류";
+
+export interface RfpProposal {
+  id: string;
+  title: string;
+  institution_name: string;
+  customer_id: string | null;
+  institution_category: CustomerInstitutionCategory | null;
+  service_type: CustomerServiceType | null;
+  notice_date: string | null;
+  submission_deadline: string | null;
+  status: RfpProposalStatus;
+  assigned_to: string | null;
+  remark: string | null;
+  memo: string | null;
+  created_at: string;
+  updated_at: string;
+  customers?: { id: string; name: string } | null;
+  employees?: { id: string; name: string } | null;
+}
+
+export type RfpProposalInsert = Omit<
+  RfpProposal,
+  "id" | "created_at" | "updated_at" | "customers" | "employees"
+>;
+
 export interface ProjectNote {
   id: string;
   project_id: string;

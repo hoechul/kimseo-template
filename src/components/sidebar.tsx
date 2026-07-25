@@ -66,6 +66,18 @@ const menuSections: MenuSection[] = [
           </svg>
         ),
       },
+      {
+        label: "RFP제안서",
+        href: "/dashboard/rfp-proposals",
+        icon: (
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h6" />
+            <polyline points="14 2 14 8 20 8" />
+            <circle cx="16.5" cy="16.5" r="2.5" />
+            <path d="m19.5 19.5-1.5-1.5" />
+          </svg>
+        ),
+      },
     ],
   },
   {
@@ -113,18 +125,6 @@ const menuSections: MenuSection[] = [
             <path d="M3 6h18" />
             <path d="M3 14h18" />
             <path d="M16 10l5 4-5 4" />
-          </svg>
-        ),
-      },
-      {
-        label: "카드사용내역",
-        href: "/dashboard/card-transactions",
-        icon: (
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <line x1="7" y1="9" x2="17" y2="9" />
-            <line x1="7" y1="13" x2="17" y2="13" />
-            <line x1="7" y1="17" x2="13" y2="17" />
           </svg>
         ),
       },
