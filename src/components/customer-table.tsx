@@ -31,6 +31,19 @@ function ServiceTypeBadge({ serviceType }: { serviceType: CustomerWithStats["ser
   );
 }
 
+function InstitutionCategoryBadge({
+  institutionCategory,
+}: {
+  institutionCategory: CustomerWithStats["institution_category"];
+}) {
+  if (!institutionCategory) return <span className="text-muted-foreground">-</span>;
+  return (
+    <span className="inline-flex items-center rounded-full border border-border bg-muted/50 px-2 py-0.5 text-xs font-medium text-foreground">
+      {institutionCategory}
+    </span>
+  );
+}
+
 export function CustomerTable({ customers }: CustomerTableProps) {
   const router = useRouter();
   const { sort, toggle } = useSortState();
@@ -46,6 +59,8 @@ export function CustomerTable({ customers }: CustomerTableProps) {
         return item.project_total_amount;
       case "service_type":
         return item.service_type ?? "";
+      case "institution_category":
+        return item.institution_category ?? "";
       default:
         return null;
     }
@@ -78,6 +93,7 @@ export function CustomerTable({ customers }: CustomerTableProps) {
                     {mask("customer_name", customer.name)}
                   </p>
                   <ServiceTypeBadge serviceType={customer.service_type} />
+                  <InstitutionCategoryBadge institutionCategory={customer.institution_category} />
                 </div>
                 {customer.representative_name ? (
                   <p className="text-xs text-muted-foreground">
@@ -121,6 +137,9 @@ export function CustomerTable({ customers }: CustomerTableProps) {
               <SortableTableHead sortKey="service_type" currentSort={sort} onSort={toggle}>
                 구분
               </SortableTableHead>
+              <SortableTableHead sortKey="institution_category" currentSort={sort} onSort={toggle}>
+                구분1
+              </SortableTableHead>
               <TableHead className="font-medium text-muted-foreground">사업자번호</TableHead>
               <SortableTableHead
                 sortKey="project_count"
@@ -161,6 +180,9 @@ export function CustomerTable({ customers }: CustomerTableProps) {
                 </TableCell>
                 <TableCell>
                   <ServiceTypeBadge serviceType={customer.service_type} />
+                </TableCell>
+                <TableCell>
+                  <InstitutionCategoryBadge institutionCategory={customer.institution_category} />
                 </TableCell>
                 <TableCell>
                   {customer.business_number

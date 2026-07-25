@@ -30,6 +30,8 @@ export type CustomerType = "개인" | "개인사업자" | "법인";
 
 export type CustomerServiceType = "팩트챗" | "인포미" | "팩트챗+인포미";
 
+export type CustomerInstitutionCategory = "대학교" | "관공서" | "기업" | "초중고";
+
 export type VendorTaxCategory =
   | "personal_withholding"
   | "business_vat"
@@ -40,6 +42,7 @@ export interface Customer {
   id: string;
   customer_type: CustomerType | null;
   service_type: CustomerServiceType | null;
+  institution_category: CustomerInstitutionCategory | null;
   name: string;
   representative_name: string | null;
   business_number: string | null;

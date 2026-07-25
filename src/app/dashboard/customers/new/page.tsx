@@ -16,7 +16,7 @@ import { uploadFileToDrive } from "@/lib/drive-upload";
 import { createClient } from "@/lib/supabase/client";
 import { CUSTOMERS_DRIVE_ROOT_FOLDER_ID } from "@/lib/customers/drive";
 import { DRIVE_ENABLED } from "@/lib/drive-config";
-import type { CustomerServiceType, CustomerType } from "@/lib/types";
+import type { CustomerInstitutionCategory, CustomerServiceType, CustomerType } from "@/lib/types";
 
 const CUSTOMER_TYPE_OPTIONS: Array<{ value: CustomerType | "none"; label: string }> = [
   { value: "none", label: "선택 안 함" },
@@ -30,6 +30,17 @@ const SERVICE_TYPE_OPTIONS: Array<{ value: CustomerServiceType | "none"; label: 
   { value: "팩트챗", label: "팩트챗" },
   { value: "인포미", label: "인포미" },
   { value: "팩트챗+인포미", label: "팩트챗+인포미" },
+];
+
+const INSTITUTION_CATEGORY_OPTIONS: Array<{
+  value: CustomerInstitutionCategory | "none";
+  label: string;
+}> = [
+  { value: "none", label: "선택 안 함" },
+  { value: "대학교", label: "대학교" },
+  { value: "관공서", label: "관공서" },
+  { value: "기업", label: "기업" },
+  { value: "초중고", label: "초중고" },
 ];
 
 type ContactDraft = {
@@ -52,6 +63,7 @@ export default function NewCustomerPage() {
     name: "",
     customer_type: "none" as CustomerType | "none",
     service_type: "none" as CustomerServiceType | "none",
+    institution_category: "none" as CustomerInstitutionCategory | "none",
     representative_name: "",
     business_number: "",
     resident_number: "",
@@ -168,11 +180,14 @@ export default function NewCustomerPage() {
 
     const customerType = form.customer_type === "none" ? null : form.customer_type;
     const serviceType = form.service_type === "none" ? null : form.service_type;
+    const institutionCategory =
+      form.institution_category === "none" ? null : form.institution_category;
 
     const insertPayload: Record<string, unknown> = {
       name,
       customer_type: customerType,
       service_type: serviceType,
+      institution_category: institutionCategory,
       representative_name: form.representative_name.trim() || null,
       business_number: form.business_number.trim() || null,
       resident_number: form.resident_number.trim() || null,
@@ -340,6 +355,37 @@ export default function NewCustomerPage() {
                           setForm((prev) => ({
                             ...prev,
                             service_type: option.value,
+                          }))
+                        }
+                        className="h-4 w-4 accent-primary"
+                      />
+                      <span>{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2 sm:col-span-2">
+                <Label>기관 구분</Label>
+                <div
+                  role="radiogroup"
+                  aria-label="기관 구분"
+                  className="flex flex-wrap items-center gap-4"
+                >
+                  {INSTITUTION_CATEGORY_OPTIONS.map((option) => (
+                    <label
+                      key={option.value}
+                      className="flex cursor-pointer items-center gap-2 text-sm"
+                    >
+                      <input
+                        type="radio"
+                        name="institution_category"
+                        value={option.value}
+                        checked={form.institution_category === option.value}
+                        onChange={() =>
+                          setForm((prev) => ({
+                            ...prev,
+                            institution_category: option.value,
                           }))
                         }
                         className="h-4 w-4 accent-primary"

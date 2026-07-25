@@ -8,7 +8,13 @@ import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { LoadingState } from "@/components/page-shell";
 import { useMasking } from "@/components/masking-provider";
-import type { Customer, CustomerServiceType, CustomerType, VendorTaxCategory } from "@/lib/types";
+import type {
+  Customer,
+  CustomerInstitutionCategory,
+  CustomerServiceType,
+  CustomerType,
+  VendorTaxCategory,
+} from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -39,6 +45,17 @@ const SERVICE_TYPE_OPTIONS: Array<{ value: CustomerServiceType | "none"; label: 
   { value: "팩트챗+인포미", label: "팩트챗+인포미" },
 ];
 
+const INSTITUTION_CATEGORY_OPTIONS: Array<{
+  value: CustomerInstitutionCategory | "none";
+  label: string;
+}> = [
+  { value: "none", label: "선택 안 함" },
+  { value: "대학교", label: "대학교" },
+  { value: "관공서", label: "관공서" },
+  { value: "기업", label: "기업" },
+  { value: "초중고", label: "초중고" },
+];
+
 const VENDOR_TAX_OPTIONS: Array<{ value: VendorTaxCategory | "none-unset"; label: string }> = [
   { value: "none-unset", label: "매입 대상 아님" },
   { value: "personal_withholding", label: "개인 (원천 3.3%)" },
@@ -59,6 +76,7 @@ export default function CustomerEditPage() {
     name: "",
     customer_type: "none" as CustomerType | "none",
     service_type: "none" as CustomerServiceType | "none",
+    institution_category: "none" as CustomerInstitutionCategory | "none",
     representative_name: "",
     business_number: "",
     resident_number: "",
@@ -100,6 +118,7 @@ export default function CustomerEditPage() {
       name: nextCustomer.name ?? "",
       customer_type: nextCustomer.customer_type ?? "none",
       service_type: nextCustomer.service_type ?? "none",
+      institution_category: nextCustomer.institution_category ?? "none",
       representative_name: nextCustomer.representative_name ?? "",
       business_number: nextCustomer.business_number ?? "",
       resident_number: nextCustomer.resident_number ?? "",
@@ -231,6 +250,8 @@ export default function CustomerEditPage() {
 
     const resolvedCustomerType = form.customer_type === "none" ? null : form.customer_type;
     const resolvedServiceType = form.service_type === "none" ? null : form.service_type;
+    const resolvedInstitutionCategory =
+      form.institution_category === "none" ? null : form.institution_category;
 
     const { error: updateError } = await supabase
       .from("customers")
@@ -238,6 +259,7 @@ export default function CustomerEditPage() {
         name: form.name.trim(),
         customer_type: resolvedCustomerType,
         service_type: resolvedServiceType,
+        institution_category: resolvedInstitutionCategory,
         representative_name: form.representative_name.trim() || null,
         business_number: form.business_number.trim() || null,
         resident_number: form.resident_number.trim() || null,
@@ -375,6 +397,37 @@ export default function CustomerEditPage() {
                         setForm((prev) => ({
                           ...prev,
                           service_type: option.value,
+                        }))
+                      }
+                      className="h-4 w-4 accent-primary"
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <Label>기관 구분</Label>
+              <div
+                role="radiogroup"
+                aria-label="기관 구분"
+                className="flex flex-wrap items-center gap-4"
+              >
+                {INSTITUTION_CATEGORY_OPTIONS.map((option) => (
+                  <label
+                    key={option.value}
+                    className="flex cursor-pointer items-center gap-2 text-sm"
+                  >
+                    <input
+                      type="radio"
+                      name="institution_category"
+                      value={option.value}
+                      checked={form.institution_category === option.value}
+                      onChange={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          institution_category: option.value,
                         }))
                       }
                       className="h-4 w-4 accent-primary"

@@ -121,6 +121,7 @@ export default function CustomersPage() {
       customer.representative_name?.includes(keyword) ||
       customer.business_number?.includes(keyword) ||
       customer.service_type?.includes(keyword) ||
+      customer.institution_category?.includes(keyword) ||
       customer.contact_name?.includes(keyword) ||
       customer.contact_email?.includes(keyword) ||
       customer.contact_phone?.includes(keyword)

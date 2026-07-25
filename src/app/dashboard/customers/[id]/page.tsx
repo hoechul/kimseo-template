@@ -788,6 +788,10 @@ export default function CustomerDetailPage() {
           value={<span className="text-sm text-muted-foreground">{customer.service_type ?? "-"}</span>}
         />
         <DetailItem
+          label="기관 구분"
+          value={<span className="text-sm text-muted-foreground">{customer.institution_category ?? "-"}</span>}
+        />
+        <DetailItem
           label="메모"
           value={<p className="whitespace-pre-wrap text-sm font-normal text-muted-foreground">{customer.memo || "-"}</p>}
         />
