@@ -28,6 +28,8 @@ export type EmployeeUpdate = Partial<EmployeeInsert>;
 
 export type CustomerType = "개인" | "개인사업자" | "법인";
 
+export type CustomerServiceType = "팩트챗" | "인포미" | "팩트챗+인포미";
+
 export type VendorTaxCategory =
   | "personal_withholding"
   | "business_vat"
@@ -37,6 +39,7 @@ export type VendorTaxCategory =
 export interface Customer {
   id: string;
   customer_type: CustomerType | null;
+  service_type: CustomerServiceType | null;
   name: string;
   representative_name: string | null;
   business_number: string | null;

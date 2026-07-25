@@ -22,6 +22,15 @@ function formatAmount(amount: number) {
   return amount > 0 ? `${amount.toLocaleString("ko-KR")}원` : "-";
 }
 
+function ServiceTypeBadge({ serviceType }: { serviceType: CustomerWithStats["service_type"] }) {
+  if (!serviceType) return <span className="text-muted-foreground">-</span>;
+  return (
+    <span className="inline-flex items-center rounded-full border border-primary/15 bg-primary/8 px-2 py-0.5 text-xs font-medium text-primary">
+      {serviceType}
+    </span>
+  );
+}
+
 export function CustomerTable({ customers }: CustomerTableProps) {
   const router = useRouter();
   const { sort, toggle } = useSortState();
@@ -35,6 +44,8 @@ export function CustomerTable({ customers }: CustomerTableProps) {
         return item.project_count;
       case "project_total_amount":
         return item.project_total_amount;
+      case "service_type":
+        return item.service_type ?? "";
       default:
         return null;
     }
@@ -62,9 +73,12 @@ export function CustomerTable({ customers }: CustomerTableProps) {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
-                <p className="font-semibold text-foreground">
-                  {mask("customer_name", customer.name)}
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-semibold text-foreground">
+                    {mask("customer_name", customer.name)}
+                  </p>
+                  <ServiceTypeBadge serviceType={customer.service_type} />
+                </div>
                 {customer.representative_name ? (
                   <p className="text-xs text-muted-foreground">
                     대표 {mask("name", customer.representative_name)}
@@ -104,6 +118,9 @@ export function CustomerTable({ customers }: CustomerTableProps) {
               <SortableTableHead sortKey="name" currentSort={sort} onSort={toggle}>
                 고객명
               </SortableTableHead>
+              <SortableTableHead sortKey="service_type" currentSort={sort} onSort={toggle}>
+                구분
+              </SortableTableHead>
               <TableHead className="font-medium text-muted-foreground">사업자번호</TableHead>
               <SortableTableHead
                 sortKey="project_count"
@@ -141,6 +158,9 @@ export function CustomerTable({ customers }: CustomerTableProps) {
                       </p>
                     ) : null}
                   </div>
+                </TableCell>
+                <TableCell>
+                  <ServiceTypeBadge serviceType={customer.service_type} />
                 </TableCell>
                 <TableCell>
                   {customer.business_number

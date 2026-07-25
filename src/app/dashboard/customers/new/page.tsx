@@ -16,13 +16,20 @@ import { uploadFileToDrive } from "@/lib/drive-upload";
 import { createClient } from "@/lib/supabase/client";
 import { CUSTOMERS_DRIVE_ROOT_FOLDER_ID } from "@/lib/customers/drive";
 import { DRIVE_ENABLED } from "@/lib/drive-config";
-import type { CustomerType } from "@/lib/types";
+import type { CustomerServiceType, CustomerType } from "@/lib/types";
 
 const CUSTOMER_TYPE_OPTIONS: Array<{ value: CustomerType | "none"; label: string }> = [
   { value: "none", label: "선택 안 함" },
   { value: "개인", label: "개인" },
   { value: "개인사업자", label: "개인사업자" },
   { value: "법인", label: "법인" },
+];
+
+const SERVICE_TYPE_OPTIONS: Array<{ value: CustomerServiceType | "none"; label: string }> = [
+  { value: "none", label: "선택 안 함" },
+  { value: "팩트챗", label: "팩트챗" },
+  { value: "인포미", label: "인포미" },
+  { value: "팩트챗+인포미", label: "팩트챗+인포미" },
 ];
 
 type ContactDraft = {
@@ -44,6 +51,7 @@ export default function NewCustomerPage() {
   const [form, setForm] = useState({
     name: "",
     customer_type: "none" as CustomerType | "none",
+    service_type: "none" as CustomerServiceType | "none",
     representative_name: "",
     business_number: "",
     resident_number: "",
@@ -159,10 +167,12 @@ export default function NewCustomerPage() {
     }
 
     const customerType = form.customer_type === "none" ? null : form.customer_type;
+    const serviceType = form.service_type === "none" ? null : form.service_type;
 
     const insertPayload: Record<string, unknown> = {
       name,
       customer_type: customerType,
+      service_type: serviceType,
       representative_name: form.representative_name.trim() || null,
       business_number: form.business_number.trim() || null,
       resident_number: form.resident_number.trim() || null,
@@ -307,6 +317,37 @@ export default function NewCustomerPage() {
                 <p className="text-xs text-muted-foreground">
                   선택 안 함으로 두면 이후 상세 페이지에서 분류할 수 있습니다.
                 </p>
+              </div>
+
+              <div className="space-y-2 sm:col-span-2">
+                <Label>이용 서비스</Label>
+                <div
+                  role="radiogroup"
+                  aria-label="이용 서비스"
+                  className="flex flex-wrap items-center gap-4"
+                >
+                  {SERVICE_TYPE_OPTIONS.map((option) => (
+                    <label
+                      key={option.value}
+                      className="flex cursor-pointer items-center gap-2 text-sm"
+                    >
+                      <input
+                        type="radio"
+                        name="service_type"
+                        value={option.value}
+                        checked={form.service_type === option.value}
+                        onChange={() =>
+                          setForm((prev) => ({
+                            ...prev,
+                            service_type: option.value,
+                          }))
+                        }
+                        className="h-4 w-4 accent-primary"
+                      />
+                      <span>{option.label}</span>
+                    </label>
+                  ))}
+                </div>
               </div>
 
               {form.customer_type === "개인사업자" || form.customer_type === "법인" ? (

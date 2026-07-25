@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { LoadingState } from "@/components/page-shell";
 import { useMasking } from "@/components/masking-provider";
-import type { Customer, CustomerType, VendorTaxCategory } from "@/lib/types";
+import type { Customer, CustomerServiceType, CustomerType, VendorTaxCategory } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -32,6 +32,13 @@ const CUSTOMER_TYPE_OPTIONS: Array<{ value: CustomerType | "none"; label: string
   { value: "법인", label: "법인" },
 ];
 
+const SERVICE_TYPE_OPTIONS: Array<{ value: CustomerServiceType | "none"; label: string }> = [
+  { value: "none", label: "선택 안 함" },
+  { value: "팩트챗", label: "팩트챗" },
+  { value: "인포미", label: "인포미" },
+  { value: "팩트챗+인포미", label: "팩트챗+인포미" },
+];
+
 const VENDOR_TAX_OPTIONS: Array<{ value: VendorTaxCategory | "none-unset"; label: string }> = [
   { value: "none-unset", label: "매입 대상 아님" },
   { value: "personal_withholding", label: "개인 (원천 3.3%)" },
@@ -51,6 +58,7 @@ export default function CustomerEditPage() {
   const [form, setForm] = useState({
     name: "",
     customer_type: "none" as CustomerType | "none",
+    service_type: "none" as CustomerServiceType | "none",
     representative_name: "",
     business_number: "",
     resident_number: "",
@@ -91,6 +99,7 @@ export default function CustomerEditPage() {
     setForm({
       name: nextCustomer.name ?? "",
       customer_type: nextCustomer.customer_type ?? "none",
+      service_type: nextCustomer.service_type ?? "none",
       representative_name: nextCustomer.representative_name ?? "",
       business_number: nextCustomer.business_number ?? "",
       resident_number: nextCustomer.resident_number ?? "",
@@ -221,12 +230,14 @@ export default function CustomerEditPage() {
           : null;
 
     const resolvedCustomerType = form.customer_type === "none" ? null : form.customer_type;
+    const resolvedServiceType = form.service_type === "none" ? null : form.service_type;
 
     const { error: updateError } = await supabase
       .from("customers")
       .update({
         name: form.name.trim(),
         customer_type: resolvedCustomerType,
+        service_type: resolvedServiceType,
         representative_name: form.representative_name.trim() || null,
         business_number: form.business_number.trim() || null,
         resident_number: form.resident_number.trim() || null,
@@ -333,6 +344,37 @@ export default function CustomerEditPage() {
                         setForm((prev) => ({
                           ...prev,
                           customer_type: option.value,
+                        }))
+                      }
+                      className="h-4 w-4 accent-primary"
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <Label>이용 서비스</Label>
+              <div
+                role="radiogroup"
+                aria-label="이용 서비스"
+                className="flex flex-wrap items-center gap-4"
+              >
+                {SERVICE_TYPE_OPTIONS.map((option) => (
+                  <label
+                    key={option.value}
+                    className="flex cursor-pointer items-center gap-2 text-sm"
+                  >
+                    <input
+                      type="radio"
+                      name="service_type"
+                      value={option.value}
+                      checked={form.service_type === option.value}
+                      onChange={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          service_type: option.value,
                         }))
                       }
                       className="h-4 w-4 accent-primary"

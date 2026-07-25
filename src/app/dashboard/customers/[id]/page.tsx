@@ -784,6 +784,10 @@ export default function CustomerDetailPage() {
 
       <DetailGrid className="md:grid-cols-1 xl:grid-cols-1">
         <DetailItem
+          label="이용 서비스"
+          value={<span className="text-sm text-muted-foreground">{customer.service_type ?? "-"}</span>}
+        />
+        <DetailItem
           label="메모"
           value={<p className="whitespace-pre-wrap text-sm font-normal text-muted-foreground">{customer.memo || "-"}</p>}
         />
