@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
-import { CalendarDays, CheckSquare, FolderOpen, Home, Menu, MessageSquare, Users, X } from "lucide-react";
+import { CalendarDays, CheckSquare, FolderOpen, Home, Menu, MessageSquare, Newspaper, Users, X } from "lucide-react";
 
 const nav = [
   { to: "/", label: "업무 홈", icon: Home, end: true },
   { group: "학사행정" },
+  { to: "/news", label: "원광소식", icon: Newspaper },
   { to: "/schedule", label: "학사일정", icon: CalendarDays },
   { to: "/tasks", label: "업무·할일", icon: CheckSquare },
   { to: "/consultations", label: "학생·민원 상담", icon: MessageSquare },

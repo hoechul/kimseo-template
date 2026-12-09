@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { mountNews } from "./news";
 import { type Bindings, bad, clean, describeError } from "./lib";
 
 type Field = { max: number; required?: boolean; options?: string[] };
@@ -18,6 +19,7 @@ app.onError((err, c) => {
 });
 
 app.get("/health", c => c.json({ ok: true }));
+mountNews(app);
 
 function parse(res: string, b: Record<string, unknown>) {
   const spec = RESOURCES[res];

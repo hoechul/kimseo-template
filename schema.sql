@@ -43,3 +43,18 @@ CREATE TABLE IF NOT EXISTS staff (
   duty TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
+CREATE TABLE IF NOT EXISTS news (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  wp_id INTEGER NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  excerpt TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL,
+  image TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT '',
+  published_at TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+CREATE TABLE IF NOT EXISTS news_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
