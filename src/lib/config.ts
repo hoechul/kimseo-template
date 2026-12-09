@@ -46,7 +46,7 @@ export const resources: Record<string, ResourceDef> = {
     key: "documents", title: "규정·서식 자료실", desc: "규정과 서식의 원문 링크를 모아 두고 찾아요.", addLabel: "자료 추가", empty: "등록된 자료가 없어요. 자료 추가를 눌러 규정이나 서식 링크를 넣어 보세요.",
     fields: [
       { name: "title", label: "자료 이름", required: true, placeholder: "예: 학사 규정" },
-      { name: "category", label: "분류", type: "select", options: ["규정", "서식", "안내", "기타"] },
+      { name: "category", label: "분류", type: "select", options: ["규정", "서식", "장학제도", "안내", "기타"] },
       { name: "description", label: "설명", type: "textarea" },
       { name: "url", label: "원문 링크", type: "url", placeholder: "https://" },
     ],
