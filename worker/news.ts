@@ -6,11 +6,11 @@ const MONTH_TO = "2027-01-01T00:00:00";
 const CATS: Record<number, string> = { 14: "교내소식", 15: "연구·교류", 17: "수상·수여", 201: "원광Focus", 1: "원광뉴스" };
 const API = `https://www.wku.ac.kr/wp-json/wp/v2/posts?categories=1,14,15,17,201&after=${MONTH_FROM}&before=${MONTH_TO}&per_page=100&_embed=wp:featuredmedia&_fields=id,date,link,title,excerpt,categories,_embedded,_links`;
 
-const decode = (s: string) =>
+export const decode = (s: string) =>
   s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&hellip;/g, "…").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-const text = (html: string) => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().replace(/\s*\[…\]$/, "…");
+export const text = (html: string) => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().replace(/\s*\[…\]$/, "…");
 
 /** 가장 최근 월요일 오전 10시(한국 시간)의 실제 시각(ms). */
 export function lastMondayTen(now = Date.now()) {

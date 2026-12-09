@@ -1,1 +1,1 @@
-{ "data": { "tables": ["consultations", "tasks", "events", "news", "documents", "staff"] }, "secrets": [] }
+{ "data": { "tables": ["consultations", "tasks", "events", "news", "notices", "documents", "staff"] }, "secrets": [] }
