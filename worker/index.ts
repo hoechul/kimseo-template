@@ -7,7 +7,7 @@ type Field = { max: number; required?: boolean; options?: string[] };
 const RESOURCES: Record<string, Record<string, Field>> = {
   events: { title: { max: 100, required: true }, category: { max: 20, options: ["수강신청", "성적", "졸업", "휴복학", "장학", "행사", "기타"] }, start_date: { max: 10, required: true }, end_date: { max: 10 }, note: { max: 500 } },
   tasks: { title: { max: 120, required: true }, assignee: { max: 40 }, due_date: { max: 10 }, status: { max: 10, options: ["예정", "진행중", "완료"] }, note: { max: 500 } },
-  consultations: { student_name: { max: 40, required: true }, student_no: { max: 20 }, type: { max: 10, options: ["휴학", "복학", "성적", "장학", "수강", "기타"] }, content: { max: 1500 }, status: { max: 10, options: ["접수", "처리중", "완료"] }, handler: { max: 40 } },
+  consultations: { student_name: { max: 40, required: true }, student_no: { max: 20 }, type: { max: 10, options: ["휴학", "복학", "성적", "장학", "수강", "해외교류", "기타"] }, content: { max: 1500 }, status: { max: 10, options: ["접수", "처리중", "완료"] }, handler: { max: 40 } },
   documents: { title: { max: 120, required: true }, category: { max: 20, options: ["규정", "서식", "장학제도", "안내", "기타"] }, description: { max: 500 }, url: { max: 500 } },
   staff: { name: { max: 40, required: true }, dept: { max: 60 }, position: { max: 30 }, phone: { max: 30 }, duty: { max: 200 } },
 };

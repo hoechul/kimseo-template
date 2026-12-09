@@ -35,7 +35,7 @@ export const resources: Record<string, ResourceDef> = {
     fields: [
       { name: "student_name", label: "학생 이름", required: true },
       { name: "student_no", label: "학번" },
-      { name: "type", label: "문의 유형", type: "select", options: ["휴학", "복학", "성적", "장학", "수강", "기타"] },
+      { name: "type", label: "문의 유형", type: "select", options: ["휴학", "복학", "성적", "장학", "수강", "해외교류", "기타"] },
       { name: "content", label: "문의 내용", type: "textarea" },
       { name: "status", label: "처리 상태", type: "select", options: CONSULT_STATUS },
       { name: "handler", label: "담당 직원" },
