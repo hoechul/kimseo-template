@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme static {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --color-navy: #0b2a5b;
+  --color-navy-2: #17408a;
+  --color-crimson: #b3162b;
+  --color-paper: #f4f5f9;
+  --color-line: #dde1ea;
+  --color-ink: #1b2233;
+  --color-mute: #5d6678;
+}
+
+html, body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); word-break: keep-all; line-height: 1.65; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid var(--color-navy-2); outline-offset: 2px; }
