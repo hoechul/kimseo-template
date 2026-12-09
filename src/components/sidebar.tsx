@@ -28,7 +28,7 @@ const menuSections: MenuSection[] = [
     title: null,
     items: [
       {
-        label: "워크스페이스",
+        label: "업무 홈",
         href: "/dashboard/workspace",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -43,10 +43,46 @@ const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: "영업",
+    title: "학사행정",
     items: [
       {
-        label: "고객관리",
+        label: "학사일정",
+        href: "/dashboard/schedules",
+        icon: (
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+        ),
+      },
+      {
+        label: "업무·할일 관리",
+        href: "/dashboard/tasks",
+        icon: (
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m9 11 3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        ),
+      },
+      {
+        label: "규정·서식 자료실",
+        href: "/dashboard/resource-library",
+        icon: (
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        ),
+      },
+      {
+        label: "회의·위원회",
+        href: "/dashboard/meetings",
+        icon: (
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.13" />
+          </svg>
+        ),
+      },
+      {
+        label: "학생·민원 상담",
         href: "/dashboard/customers",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -58,7 +94,7 @@ const menuSections: MenuSection[] = [
         ),
       },
       {
-        label: "프로젝트관리",
+        label: "학사 사업관리",
         href: "/dashboard/projects",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -66,8 +102,31 @@ const menuSections: MenuSection[] = [
           </svg>
         ),
       },
+    ],
+  },
+  {
+    title: "교직원",
+    items: [
       {
-        label: "RFP제안서",
+        label: "교직원 관리",
+        href: "/dashboard/employees",
+        icon: (
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        ),
+      },
+      {
+        label: "재직증명서",
+        href: "/dashboard/certificates",
+        icon: (
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="8" r="6" /><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5" />
+          </svg>
+        ),
+      },
+      {
+        label: "연구·지원사업 제안",
         href: "/dashboard/rfp-proposals",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -81,10 +140,10 @@ const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: "재무",
+    title: "예산·재정",
     items: [
       {
-        label: "견적관리",
+        label: "품의·구매요청",
         href: "/dashboard/quotations",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -97,7 +156,7 @@ const menuSections: MenuSection[] = [
         ),
       },
       {
-        label: "매출관리",
+        label: "수입 예산",
         href: "/dashboard/revenues",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -107,7 +166,7 @@ const menuSections: MenuSection[] = [
         ),
       },
       {
-        label: "입금관리",
+        label: "입금 확인",
         href: "/dashboard/deposits",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -118,7 +177,7 @@ const menuSections: MenuSection[] = [
         ),
       },
       {
-        label: "매입관리",
+        label: "지출 관리",
         href: "/dashboard/expenses",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -129,7 +188,7 @@ const menuSections: MenuSection[] = [
         ),
       },
       {
-        label: "영업이익분석",
+        label: "예산 집행 분석",
         href: "/dashboard/profit-analysis",
         icon: (
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -177,12 +236,12 @@ function Brand({ collapsed = false }: { collapsed?: boolean }) {
 
   return (
     <Link href="/dashboard/workspace" className={cn("group flex items-center gap-3", collapsed && "justify-center")}>
-      <div className="overflow-hidden rounded-2xl border border-primary/15 bg-white/80 p-1 shadow-[0_18px_36px_-24px_rgba(23,81,208,0.55)]">
-        <Image src="/logo.png" alt="김비서 로고" width={232} height={97} className="h-9 w-auto rounded-lg object-contain" />
+      <div className="overflow-hidden rounded-2xl border border-[#0b2a5b]/20 bg-[#0b2a5b] px-2 py-1.5 shadow-[0_18px_36px_-24px_rgba(11,42,91,0.7)]">
+        <Image src="/logo.png" alt="원광대학교 로고" width={166} height={43} className="h-9 w-auto rounded-lg object-contain" />
       </div>
       {!collapsed ? (
         <div className="min-w-0">
-          <span className="block truncate text-sm font-semibold text-foreground">김비서</span>
+          <span className="block truncate text-sm font-semibold text-foreground">학사행정</span>
         </div>
       ) : null}
     </Link>
