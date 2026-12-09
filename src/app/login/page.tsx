@@ -141,19 +141,19 @@ export default function LoginPage() {
         <CardContent className="p-8 sm:p-10">
           <div className="space-y-8">
             <div className="space-y-4 text-center">
-              <div className="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-[1.75rem] border border-primary/10 bg-white/85 shadow-[0_24px_40px_-26px_rgba(23,81,208,0.45)]">
+              <div className="mx-auto flex h-24 w-44 items-center justify-center overflow-hidden rounded-[1.75rem] border border-[#0b2a5b]/20 bg-[#0b2a5b] shadow-[0_24px_40px_-26px_rgba(23,81,208,0.45)]">
                 <Image
                   src="/logo.png"
-                  alt="김비서 로고"
-                  width={232}
-                  height={97}
-                  className="h-auto w-20 rounded-[1.25rem] object-contain"
+                  alt="원광대학교 로고"
+                  width={166}
+                  height={43}
+                  className="h-auto w-32 object-contain"
                 />
               </div>
               <div className="space-y-1.5">
                 <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">로그인</h3>
                 <p className="text-sm leading-6 text-muted-foreground">
-                  사내 로그인 ID와 비밀번호를 입력해 업무 공간에 접속하세요.
+                  교직원 로그인 ID와 비밀번호를 입력해 학사행정 업무 공간에 접속하세요.
                 </p>
               </div>
             </div>

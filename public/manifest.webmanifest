@@ -1,7 +1,7 @@
 {
-  "name": "김비서",
-  "short_name": "김비서",
-  "description": "김비서 - 내부 운영 대시보드",
+  "name": "원광대 학사행정",
+  "short_name": "학사행정",
+  "description": "원광대학교 학사행정·교직원 업무 지원",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#ffffff",

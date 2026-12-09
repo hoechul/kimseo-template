@@ -7,8 +7,8 @@ import { AppActivityTracker } from "@/components/app-activity-tracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "김비서",
-  description: "김비서 - 내부 운영 대시보드",
+  title: "원광대학교 학사행정 지원",
+  description: "원광대학교 학사행정·교직원 업무 지원 시스템",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-icon.svg", sizes: "180x180", type: "image/svg+xml" }],
