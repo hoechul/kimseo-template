@@ -14,3 +14,10 @@
 html, body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); word-break: keep-all; line-height: 1.65; }
 button, input, select, textarea { font: inherit; }
 :focus-visible { outline: 2px solid var(--color-navy-2); outline-offset: 2px; }
+
+.season-item { position: absolute; top: -10%; opacity: .85; animation: season-fall linear infinite; }
+@keyframes season-fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift), 115vh, 0) rotate(300deg); }
+}
+@media (prefers-reduced-motion: reduce) { .season-fall { display: none; } }

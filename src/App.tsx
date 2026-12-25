@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { SeasonBanner, SeasonFall, useSeason } from "./components/Seasonal";
 import { CalendarDays, CheckSquare, FolderOpen, Home, Menu, MessageSquare, Newspaper, Receipt, Users, X } from "lucide-react";
 
 const nav = [
@@ -46,10 +47,12 @@ function Brand() {
 export default function App() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const season = useSeason();
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[250px_1fr]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[250px_1fr]" style={season ? { background: season.tint } : undefined}>
+      <SeasonFall />
       <aside className="sticky top-0 hidden h-screen overflow-y-auto bg-navy lg:block">
         <Brand />
         <Nav />
@@ -71,6 +74,7 @@ export default function App() {
       )}
 
       <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-8 sm:py-10">
+        <SeasonBanner />
         <Outlet />
       </main>
       <ScrollRestoration />
