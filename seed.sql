@@ -28,3 +28,5 @@ INSERT INTO staff (name, dept, position, phone, duty) SELECT * FROM (VALUES
  ('예시: 김민지', '학사지원팀', '주임', '063-000-0000', '성적·졸업 업무'),
  ('예시: 박서준', '교무처', '팀장', '063-000-0001', '수업·계절학기')
 ) WHERE (SELECT COUNT(*) FROM staff) = 0;
+
+INSERT OR IGNORE INTO notices (wp_id, title, excerpt, url, published_at) VALUES (-1,'예시: 2026학년도 원광대학교 2차 추경예산 공고','2026학년도 2차 추가경정예산안을 아래와 같이 공고합니다. 세입·세출 총액과 주요 변경 항목은 원문에서 확인하세요. (가상 예시 자료)','https://www.wku.ac.kr/category/bs-notice','2026-12-22T10:00:00'),(-2,'예시: 2026학년도 학교법인 원광학원 2차 추가경정예산 공고','학교법인 원광학원 2차 추가경정예산을 공고합니다. (가상 예시 자료)','https://www.wku.ac.kr/category/bs-notice','2026-12-18T14:30:00'),(-3,'예시: 2026학년도 원광대학교병원 2차 추경예산 공고','원광대학교병원 2차 추가경정예산을 공고합니다. (가상 예시 자료)','https://www.wku.ac.kr/category/bs-notice','2026-12-15T09:40:00'),(-4,'예시: 2026학년도 원광대학교 산학협력단 추가경정예산 공고','산학협력단 추가경정예산 공고문입니다. (가상 예시 자료)','https://www.wku.ac.kr/category/bs-notice','2026-12-10T11:00:00'),(-5,'예시: 2026학년도 적립금 운용 현황 공고','연말 기준 적립금 운용 현황을 공고합니다. (가상 예시 자료)','https://www.wku.ac.kr/category/bs-notice','2026-12-03T16:20:00');
